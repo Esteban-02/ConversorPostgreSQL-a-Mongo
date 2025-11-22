@@ -1,0 +1,16 @@
+                                          Tabla «public.ciudad»
+     Columna     |            Tipo             | Ordenamiento | Nulable  |            Por omisión             
+-----------------+-----------------------------+--------------+----------+------------------------------------
+ id              | integer                     |              | not null | nextval('ciudad_id_seq'::regclass)
+ codigo          | character varying(30)       |              |          | 
+ nombre          | character varying(200)      |              |          | 
+ id_pais         | integer                     |              |          | 
+ codigo_fe       | integer                     |              | not null | 0
+ dg_fecha_accion | timestamp without time zone |              |          | 
+ dg_accion       | character varying(30)       |              |          | 
+Índices:
+    "ciudad_pkey" PRIMARY KEY, btree (id)
+    "unique_codigo_ciudad" UNIQUE CONSTRAINT, btree (codigo)
+Referenciada por:
+    TABLE "empresa" CONSTRAINT "emp_ciudad_fkey" FOREIGN KEY (id_ciudad) REFERENCES ciudad(id)
+
